@@ -8,20 +8,31 @@ const app=document.querySelector('#app'),foot=document.querySelector('#foot'),ke
 const names=['Jeanne','Ching Shih']
 const icons=['M50 3 87 16V45Q87 74 50 96Q13 74 13 45V16ZM45 21V37H27V47H45V75H55V47H73V37H55V21Z','M45 4H54V13L80 21 54 28V70H45ZM38 21V64H7Q30 45 38 21M60 31Q83 43 91 64H60ZM3 71H97L79 89H22Z']
 function icon(i){return '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill-rule="evenodd" d="'+icons[i]+'"/></svg>'}
-const cards=[
-[0,'Dieu premier servi','Gagnez 1 Voix divine.'],
-[1,'Terreur des mers','<b>0 à 7 navires</b> · Attaquez.<br><b>8 à 15</b> · Récupérez 2 PV.<br><b>16 à 19</b> · Aucun de ces effets.<br><b>20</b> · Infligez à chaque adversaire les dégâts directs nécessaires pour le ramener à 1 PV. Ignorez la récupération adverse ce tour.<br><b>Ensuite</b> · Gagnez 1 navire.'],
-[0,'Main de Justice','Attaquez. Gagnez 1 Voix divine.',2,'AS'],
-[0,'Vision divine','Jeanne et Ching Shih récupèrent chacune 2 PV.',2,'H'],
-[0,'Épée de Saint Michel','Attaquez. <b>Si l’attaque réussit</b>, Jeanne récupère autant de PV que sa puissance.',2,'AH'],
-[0,'Bouclier béni','Bloquez les attaques adverses. <b>Blocage réussi</b> · Gagnez 1 Voix divine.',3,'BS'],
-[1,'Revanche de la flotte au drapeau rouge','Attaquez. Avec 8 à 15 navires, Jeanne attaque également.',1,'A'],
-[1,'Branle-bas de combat','Gagnez 2 navires.',1,'S'],
-[1,'Encerclement','Attaquez. Gagnez 1 navire.',2,'AS'],
-[1,'Havre caché','Bloquez les attaques adverses. <b>Blocage réussi</b> · Gagnez 3 navires.',2,'BS'],
-[1,'Remontant canon','Ching Shih récupère 3 PV. Avec 8 à 15 navires, Jeanne récupère aussi 3 PV.',1,'H'],
-[1,'Défense acharnée','Bloquez les attaques adverses. <b>Blocage réussi</b> · Ching Shih gagne 1 cube de puissance.',1,'BS'],
-[1,'Bande de pillards','Avec 0 à 7 navires, Jeanne gagne 1 cube de puissance.',1,'S']]
+let cards
+async function charger(){
+app.textContent='Chargement des cartes…'
+try{
+ const response=await fetch('./cartes.json',{cache:'no-cache'})
+ if(!response.ok) throw Error('HTTP '+response.status)
+ const liste=await response.json()
+ const codes={attaque:'A',blocage:'B',soutien:'S',soin:'H'}
+ if(!Array.isArray(liste)||liste.length!==13)throw Error('Catalogue incomplet')
+ const format=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/&lt;(b|\/b|br)&gt;/g,'<$1>')
+ cards=liste.sort((a,b)=>a.id-b.id).map((c,i)=>{
+ const f=names.indexOf(c.combattante)
+ if(c.id!==i||f<0||c.depart!==(i<2)||!Number.isInteger(c.quantite)||c.quantite<1||c.quantite>9||
+ (c.depart&&(f!==i||c.quantite!==1))||!Array.isArray(c.priorites)||(!c.depart&&!c.priorites.length)||
+ c.priorites.some(t=>!Object.hasOwn(codes,t))||!c.nom.trim()||!c.effet.trim())throw Error('Carte invalide '+i)
+ return [f,format(c.nom),format(c.effet),c.depart?0:c.quantite,c.priorites.map(t=>codes[t]).join('')]
+ })
+ for(const f of [0,1])if(cards.reduce((n,c)=>n+(c[0]===f?c[3]:0),0)!==9)throw Error('Quantités incorrectes')
+}catch(e){
+ console.error(e)
+ app.innerHTML='<h1>Cartes indisponibles</h1><p>Ouvre le jeu depuis le site Web et vérifie que cartes.json est valide et placé à côté de index.html.</p><button class="go" onclick="charger()">Réessayer</button>'
+ return
+}
+draw()
+}
 const styles=['Fonceur','Défensif','Stratège','Opportuniste']
 const tips=['Privilégie les attaques et les place tôt.','Favorise les blocages au début et les soins en fin de round.','Développe les pistes spéciales avant d’attaquer.','Varie ses choix selon les cartes déjà recrutées et recherche les effets doubles.']
 let s=null,undo=[],saved=true
@@ -45,7 +56,7 @@ function act(result){undo.push(JSON.stringify(s));if(undo.length>35)undo.shift()
 function reset(){if(confirm('Effacer cette partie et revenir au choix de personnalité ?')){s=null;undo=[];draw()}}
 function draw(){
 try{localStorage.setItem(key,JSON.stringify({s,undo}));saved=true}catch{saved=false}
-foot.textContent='NovyLand · Prototype personnel 0.1.0 · '+(saved?'Sauvegarde locale':'Sauvegarde indisponible')
+foot.textContent='NovyLand · Prototype personnel 0.1.1 · '+(saved?'Sauvegarde locale':'Sauvegarde indisponible')
 if(!s){app.innerHTML='<small>Nouvelle partie</small><h1>Ton duo adverse</h1><div class="duo">'+names.map((name,i)=>'<div>'+icon(i)+'<strong>'+name+'</strong><br><small>'+(i?'14 PV · 2 cubes':'18 PV · 1 cube')+'</small></div>').join('')+'</div><label for="style">Personnalité</label><select id="style" onchange="document.querySelector(&quot;#tip&quot;).textContent=tips[this.value]||&quot;Tirage au début de la partie.&quot;">'+styles.concat('Au hasard').map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')+'</select><p id="tip">'+tips[0]+'</p><button class="go" onclick="start()">Commencer le combat →</button><p>Prépare les deux plateaux adverses. Place Jeanne sur l’auréole centrale et Ching Shih à 0 navire. Laisse leurs cartes dans la boîte.</p>';return}
 let {n,deck,p,end}=s,L=deck.length,k=deck[n-1],c=cards[k]
 let face=n?'<article class="face '+(c[0]?'sea':'')+'">'+icon(c[0])+'<small>'+names[c[0]]+(k<2?' ★':'')+'</small><h2>'+c[1]+'</h2><div class="effect">'+c[2]+'</div></article>':'<div class="back"><strong>✦<br>Tag Team</strong><p>'+ (L===2?'Duo prêt':'Carte ajoutée en secret')+'<br>Prépare ta première carte.</p></div>'
@@ -55,5 +66,5 @@ app.innerHTML='<div class="bar"><b>Round '+(L-1)+'</b><small>'+styles[p]+' · '+
 (!end?'<details id="ko"><summary>Résultat après résolution du tour</summary><nav><button onclick="act(this.textContent)">Victoire</button><button onclick="act(this.textContent)">Défaite</button><button onclick="act(this.textContent)">Nul · Double KO</button></nav></details>':'')+
 '<details><summary>Cartes révélées ce round · '+n+'</summary><ol>'+deck.slice(0,n).map(i=>'<li>'+names[cards[i][0]]+' — '+cards[i][1]+'</li>').join('')+'</ol></details><details><summary>Aide de jeu · '+s.pool.length+' cartes en construction</summary>Retourne ta carte en même temps que celle du duo. Résous les effets sur les plateaux avant de continuer. En fin de round, ajoute ta carte et lance la construction adverse.<p>Jeanne avance dans le sens horaire. En haut à droite, elle gagne 1 cube. En bas à gauche, Ching Shih gagne 1 cube. La flotte est limitée à 20 navires.</p>La personnalité choisit selon les effets imprimés. Elle ne connaît ni tes cartes ni les marqueurs physiques.</details><button onclick="reset()">Recommencer</button>'
 }
-draw()
+charger()
 </script></html>

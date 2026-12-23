@@ -1,0 +1,147 @@
+[
+  {
+    "id": 0,
+    "combattante": "Jeanne",
+    "nom": "Dieu premier servi",
+    "effet": "Gagnez 1 Voix divine.",
+    "quantite": 1,
+    "depart": true,
+    "priorites": []
+  },
+  {
+    "id": 1,
+    "combattante": "Ching Shih",
+    "nom": "Terreur des mers",
+    "effet": "<b>0 à 7 navires</b> · Attaquez.<br><b>8 à 15</b> · Récupérez 2 PV.<br><b>16 à 19</b> · Aucun de ces effets.<br><b>20</b> · Infligez à chaque adversaire les dégâts directs nécessaires pour le ramener à 1 PV. Ignorez la récupération adverse ce tour.<br><b>Ensuite</b> · Gagnez 1 navire.",
+    "quantite": 1,
+    "depart": true,
+    "priorites": []
+  },
+  {
+    "id": 2,
+    "combattante": "Jeanne",
+    "nom": "Main de Justice",
+    "effet": "Attaquez. Gagnez 1 Voix divine.",
+    "quantite": 2,
+    "depart": false,
+    "priorites": [
+      "attaque",
+      "soutien"
+    ]
+  },
+  {
+    "id": 3,
+    "combattante": "Jeanne",
+    "nom": "Vision divine",
+    "effet": "Jeanne et Ching Shih récupèrent chacune 2 PV.",
+    "quantite": 2,
+    "depart": false,
+    "priorites": [
+      "soin"
+    ]
+  },
+  {
+    "id": 4,
+    "combattante": "Jeanne",
+    "nom": "Épée de Saint Michel",
+    "effet": "Attaquez. <b>Si l’attaque réussit</b>, Jeanne récupère autant de PV que sa puissance.",
+    "quantite": 2,
+    "depart": false,
+    "priorites": [
+      "attaque",
+      "soin"
+    ]
+  },
+  {
+    "id": 5,
+    "combattante": "Jeanne",
+    "nom": "Bouclier béni",
+    "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Gagnez 1 Voix divine.",
+    "quantite": 3,
+    "depart": false,
+    "priorites": [
+      "blocage",
+      "soutien"
+    ]
+  },
+  {
+    "id": 6,
+    "combattante": "Ching Shih",
+    "nom": "Revanche de la flotte au drapeau rouge",
+    "effet": "Attaquez. Avec 8 à 15 navires, Jeanne attaque également.",
+    "quantite": 1,
+    "depart": false,
+    "priorites": [
+      "attaque"
+    ]
+  },
+  {
+    "id": 7,
+    "combattante": "Ching Shih",
+    "nom": "Branle-bas de combat",
+    "effet": "Gagnez 2 navires.",
+    "quantite": 1,
+    "depart": false,
+    "priorites": [
+      "soutien"
+    ]
+  },
+  {
+    "id": 8,
+    "combattante": "Ching Shih",
+    "nom": "Encerclement",
+    "effet": "Attaquez. Gagnez 1 navire.",
+    "quantite": 2,
+    "depart": false,
+    "priorites": [
+      "attaque",
+      "soutien"
+    ]
+  },
+  {
+    "id": 9,
+    "combattante": "Ching Shih",
+    "nom": "Havre caché",
+    "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Gagnez 3 navires.",
+    "quantite": 2,
+    "depart": false,
+    "priorites": [
+      "blocage",
+      "soutien"
+    ]
+  },
+  {
+    "id": 10,
+    "combattante": "Ching Shih",
+    "nom": "Remontant canon",
+    "effet": "Ching Shih récupère 3 PV. Avec 8 à 15 navires, Jeanne récupère aussi 3 PV.",
+    "quantite": 1,
+    "depart": false,
+    "priorites": [
+      "soin"
+    ]
+  },
+  {
+    "id": 11,
+    "combattante": "Ching Shih",
+    "nom": "Défense acharnée",
+    "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Ching Shih gagne 1 cube de puissance.",
+    "quantite": 1,
+    "depart": false,
+    "priorites": [
+      "blocage",
+      "soutien"
+    ]
+  },
+  {
+    "id": 12,
+    "combattante": "Ching Shih",
+    "nom": "Bande de pillards",
+    "effet": "Avec 0 à 7 navires, Jeanne gagne 1 cube de puissance.",
+    "quantite": 1,
+    "depart": false,
+    "priorites": [
+      "soutien"
+    ]
+  }
+]
