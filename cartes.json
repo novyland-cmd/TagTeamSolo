@@ -1,147 +1,1039 @@
-[
-  {
-    "id": 0,
-    "combattante": "Jeanne",
-    "nom": "Dieu premier servi",
-    "effet": "Gagnez 1 Voix divine.",
-    "quantite": 1,
-    "depart": true,
-    "priorites": []
-  },
-  {
-    "id": 1,
-    "combattante": "Ching Shih",
-    "nom": "Terreur des mers",
-    "effet": "<b>0 à 7 navires</b> · Attaquez.<br><b>8 à 15</b> · Récupérez 2 PV.<br><b>16 à 19</b> · Aucun de ces effets.<br><b>20</b> · Infligez à chaque adversaire les dégâts directs nécessaires pour le ramener à 1 PV. Ignorez la récupération adverse ce tour.<br><b>Ensuite</b> · Gagnez 1 navire.",
-    "quantite": 1,
-    "depart": true,
-    "priorites": []
-  },
-  {
-    "id": 2,
-    "combattante": "Jeanne",
-    "nom": "Main de Justice",
-    "effet": "Attaquez. Gagnez 1 Voix divine.",
-    "quantite": 2,
-    "depart": false,
-    "priorites": [
-      "attaque",
-      "soutien"
-    ]
-  },
-  {
-    "id": 3,
-    "combattante": "Jeanne",
-    "nom": "Vision divine",
-    "effet": "Jeanne et Ching Shih récupèrent chacune 2 PV.",
-    "quantite": 2,
-    "depart": false,
-    "priorites": [
-      "soin"
-    ]
-  },
-  {
-    "id": 4,
-    "combattante": "Jeanne",
-    "nom": "Épée de Saint Michel",
-    "effet": "Attaquez. <b>Si l’attaque réussit</b>, Jeanne récupère autant de PV que sa puissance.",
-    "quantite": 2,
-    "depart": false,
-    "priorites": [
-      "attaque",
-      "soin"
-    ]
-  },
-  {
-    "id": 5,
-    "combattante": "Jeanne",
-    "nom": "Bouclier béni",
-    "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Gagnez 1 Voix divine.",
-    "quantite": 3,
-    "depart": false,
-    "priorites": [
-      "blocage",
-      "soutien"
-    ]
-  },
-  {
-    "id": 6,
-    "combattante": "Ching Shih",
-    "nom": "Revanche de la flotte au drapeau rouge",
-    "effet": "Attaquez. Avec 8 à 15 navires, Jeanne attaque également.",
-    "quantite": 1,
-    "depart": false,
-    "priorites": [
-      "attaque"
-    ]
-  },
-  {
-    "id": 7,
-    "combattante": "Ching Shih",
-    "nom": "Branle-bas de combat",
-    "effet": "Gagnez 2 navires.",
-    "quantite": 1,
-    "depart": false,
-    "priorites": [
-      "soutien"
-    ]
-  },
-  {
-    "id": 8,
-    "combattante": "Ching Shih",
-    "nom": "Encerclement",
-    "effet": "Attaquez. Gagnez 1 navire.",
-    "quantite": 2,
-    "depart": false,
-    "priorites": [
-      "attaque",
-      "soutien"
-    ]
-  },
-  {
-    "id": 9,
-    "combattante": "Ching Shih",
-    "nom": "Havre caché",
-    "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Gagnez 3 navires.",
-    "quantite": 2,
-    "depart": false,
-    "priorites": [
-      "blocage",
-      "soutien"
-    ]
-  },
-  {
-    "id": 10,
-    "combattante": "Ching Shih",
-    "nom": "Remontant canon",
-    "effet": "Ching Shih récupère 3 PV. Avec 8 à 15 navires, Jeanne récupère aussi 3 PV.",
-    "quantite": 1,
-    "depart": false,
-    "priorites": [
-      "soin"
-    ]
-  },
-  {
-    "id": 11,
-    "combattante": "Ching Shih",
-    "nom": "Défense acharnée",
-    "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Ching Shih gagne 1 cube de puissance.",
-    "quantite": 1,
-    "depart": false,
-    "priorites": [
-      "blocage",
-      "soutien"
-    ]
-  },
-  {
-    "id": 12,
-    "combattante": "Ching Shih",
-    "nom": "Bande de pillards",
-    "effet": "Avec 0 à 7 navires, Jeanne gagne 1 cube de puissance.",
-    "quantite": 1,
-    "depart": false,
-    "priorites": [
-      "soutien"
-    ]
-  }
-]
+{
+  "combattants": [
+    {
+      "nom": "Jeanne",
+      "aide": "18 PV · 1 cube. Commence sur l’auréole centrale et avance en sens horaire. En haut à droite, Jeanne gagne un cube. En bas à gauche, son partenaire en gagne un.",
+      "portrait": "photos/p0.jpg"
+    },
+    {
+      "nom": "Ching Shih",
+      "aide": "14 PV · 2 cubes. Place le marqueur de navigation sur le navire de départ (0). Maximum de 20 navires.",
+      "portrait": "photos/p1.jpg"
+    },
+    {
+      "nom": "Le Golem",
+      "aide": "Pose le jeton Golem près du plateau. Une fois placé sur son partenaire, il le protège contre une attaque non bloquée puis revient.",
+      "portrait": "photos/p2.jpg"
+    },
+    {
+      "nom": "Mordred",
+      "aide": "Aucune préparation spéciale. Vérifie la position de ses cartes dans le paquet.",
+      "portrait": "photos/p3.jpg"
+    },
+    {
+      "nom": "Maman Brijit",
+      "aide": "Surveille les deux cases KO. Si elle atteint la case +1 cube, ramène-la à 4 PV en fin de tour.",
+      "portrait": "photos/p4.jpg"
+    },
+    {
+      "nom": "Le Petit Peuple",
+      "aide": "Commence avec 1 Esprit. Place les marqueurs sur les trois portraits et choisis le personnage actif. Vérifie les 4 Esprits en début de tour pour le KO de la carte de départ. Après un blocage réussi, pivote l’invocation correspondante.",
+      "portrait": "photos/p5.jpg"
+    },
+    {
+      "nom": "Wong Fei-Hung",
+      "aide": "Place les deux jetons Concentration à côté du plateau. Pour Point de pression, retire les cartes concernées après résolution.",
+      "portrait": "photos/p6.jpg"
+    },
+    {
+      "nom": "Méphisto",
+      "aide": "Lance le jeton Serpent pour choisir sa face de départ. Retourne-le sans appliquer son effet en franchissant son icône.",
+      "portrait": "photos/p7.jpg"
+    },
+    {
+      "nom": "Le Wild Bunch",
+      "aide": "Place le jeton Shérif à côté du plateau. Applique le bilan des PV du tour en avançant ou reculant d’une case au maximum.",
+      "portrait": "photos/p8.jpg"
+    },
+    {
+      "nom": "Shango",
+      "aide": "Prépare les cinq jetons Flamme. Ajoute 1 à l’attaque par flamme sur la cible. Cinq flammes sur la même cible entraînent sa défaite immédiate.",
+      "portrait": "photos/p9.jpg"
+    },
+    {
+      "nom": "Bödvar",
+      "aide": "Commence face humaine, rage en bas. Au sommet, ajoute 3 cubes et passe à la face ours. Ses PV correspondent alors à sa puissance, jusqu’à 15.",
+      "portrait": "photos/p10.jpg"
+    },
+    {
+      "nom": "Milady",
+      "aide": "Mélange les 11 intrigues face cachée. Place les intrigues préparées au-dessus du plateau. Dévoile une intrigue au hasard parmi celles préparées puis retire-la.",
+      "portrait": "photos/p11.jpg"
+    }
+  ],
+  "cartes": [
+    {
+      "id": 0,
+      "combattante": "Jeanne",
+      "nom": "Dieu premier servi",
+      "effet": "Gagnez 1 Voix divine.",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/26-0.jpg"
+    },
+    {
+      "id": 1,
+      "combattante": "Ching Shih",
+      "nom": "Terreur des mers",
+      "effet": "<b>0 à 7 navires</b> · Attaquez.<br><b>8 à 15</b> · Récupérez 2 PV.<br><b>16 à 19</b> · Aucun de ces effets.<br><b>20</b> · Infligez à chaque adversaire les dégâts directs nécessaires pour le ramener à 1 PV. Ignorez la récupération adverse ce tour.<br><b>Ensuite</b> · Gagnez 1 navire.",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/22-0.jpg"
+    },
+    {
+      "id": 2,
+      "combattante": "Jeanne",
+      "nom": "Main de Justice",
+      "effet": "Attaquez. Gagnez 1 Voix divine.",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/26-1.jpg"
+    },
+    {
+      "id": 3,
+      "combattante": "Jeanne",
+      "nom": "Vision divine",
+      "effet": "Jeanne et Ching Shih récupèrent chacune 2 PV.",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/26-2.jpg"
+    },
+    {
+      "id": 4,
+      "combattante": "Jeanne",
+      "nom": "Épée de Saint Michel",
+      "effet": "Attaquez. <b>Si l’attaque réussit</b>, Jeanne récupère autant de PV que sa puissance.",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soin"
+      ],
+      "photo": "photos/26-3.jpg"
+    },
+    {
+      "id": 5,
+      "combattante": "Jeanne",
+      "nom": "Bouclier béni",
+      "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Gagnez 1 Voix divine.",
+      "quantite": 3,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/26-5.jpg"
+    },
+    {
+      "id": 6,
+      "combattante": "Ching Shih",
+      "nom": "Revanche de la flotte au drapeau rouge",
+      "effet": "Attaquez. Avec 8 à 15 navires, Jeanne attaque également.",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/22-1.jpg"
+    },
+    {
+      "id": 7,
+      "combattante": "Ching Shih",
+      "nom": "Branle-bas de combat",
+      "effet": "Gagnez 2 navires.",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/22-2.jpg"
+    },
+    {
+      "id": 8,
+      "combattante": "Ching Shih",
+      "nom": "Encerclement",
+      "effet": "Attaquez. Gagnez 1 navire.",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/22-3.jpg"
+    },
+    {
+      "id": 9,
+      "combattante": "Ching Shih",
+      "nom": "Havre caché",
+      "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Gagnez 3 navires.",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/22-5.jpg"
+    },
+    {
+      "id": 10,
+      "combattante": "Ching Shih",
+      "nom": "Remontant canon",
+      "effet": "Ching Shih récupère 3 PV. Avec 8 à 15 navires, Jeanne récupère aussi 3 PV.",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/22-6.jpg"
+    },
+    {
+      "id": 11,
+      "combattante": "Ching Shih",
+      "nom": "Défense acharnée",
+      "effet": "Bloquez les attaques adverses. <b>Blocage réussi</b> · Ching Shih gagne 1 cube de puissance.",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/22-7.jpg"
+    },
+    {
+      "id": 12,
+      "combattante": "Ching Shih",
+      "nom": "Bande de pillards",
+      "effet": "Avec 0 à 7 navires, Jeanne gagne 1 cube de puissance.",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/22-8.jpg"
+    },
+    {
+      "id": 13,
+      "combattante": "Le Golem",
+      "nom": "Protection des innocents",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/27-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 14,
+      "combattante": "Le Golem",
+      "nom": "Poing massif",
+      "quantite": 3,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/27-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 15,
+      "combattante": "Le Golem",
+      "nom": "Soin des blessés",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/27-2.jpg",
+      "pivot": false,
+      "annonce": "Le Golem récupère 3 PV."
+    },
+    {
+      "id": 16,
+      "combattante": "Le Golem",
+      "nom": "Réanimation",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/27-3.jpg",
+      "pivot": false
+    },
+    {
+      "id": 17,
+      "combattante": "Le Golem",
+      "nom": "Don de soi",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/27-4.jpg",
+      "pivot": false
+    },
+    {
+      "id": 18,
+      "combattante": "Le Golem",
+      "nom": "Protection des innocents",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/27-6.jpg",
+      "pivot": false
+    },
+    {
+      "id": 19,
+      "combattante": "Mordred",
+      "nom": "Puissance des Ténèbres",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/28-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 20,
+      "combattante": "Mordred",
+      "nom": "Poignard dans le dos",
+      "quantite": 3,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/28-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 21,
+      "combattante": "Mordred",
+      "nom": "Cape d’ombre",
+      "quantite": 3,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soin"
+      ],
+      "photo": "photos/28-3.jpg",
+      "pivot": false
+    },
+    {
+      "id": 22,
+      "combattante": "Mordred",
+      "nom": "Exécution",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/28-4.jpg",
+      "pivot": false
+    },
+    {
+      "id": 23,
+      "combattante": "Mordred",
+      "nom": "Riposte vicieuse",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "attaque"
+      ],
+      "photo": "photos/28-8.jpg",
+      "pivot": false
+    },
+    {
+      "id": 24,
+      "combattante": "Maman Brijit",
+      "nom": "Rhum arrangé",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/29-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 25,
+      "combattante": "Maman Brijit",
+      "nom": "Rhum arrangé",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/29-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 26,
+      "combattante": "Maman Brijit",
+      "nom": "Union des âmes",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/29-2.jpg",
+      "pivot": false
+    },
+    {
+      "id": 27,
+      "combattante": "Maman Brijit",
+      "nom": "Sacrifice d’amour",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/29-4.jpg",
+      "pivot": false
+    },
+    {
+      "id": 28,
+      "combattante": "Maman Brijit",
+      "nom": "Jeunesse éternelle",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soin",
+        "soutien"
+      ],
+      "photo": "photos/29-5.jpg",
+      "pivot": false
+    },
+    {
+      "id": 29,
+      "combattante": "Maman Brijit",
+      "nom": "Envoûtement",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage"
+      ],
+      "photo": "photos/29-6.jpg",
+      "pivot": false
+    },
+    {
+      "id": 30,
+      "combattante": "Maman Brijit",
+      "nom": "Coq noir",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage"
+      ],
+      "photo": "photos/29-9.jpg",
+      "pivot": false
+    },
+    {
+      "id": 31,
+      "combattante": "Le Petit Peuple",
+      "nom": "Toutes les légendes ont une fin",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/30-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 32,
+      "combattante": "Le Petit Peuple",
+      "nom": "Tempête spirituelle",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/30-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 33,
+      "combattante": "Le Petit Peuple",
+      "nom": "Cercle magique",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/30-3.jpg",
+      "pivot": false
+    },
+    {
+      "id": 34,
+      "combattante": "Le Petit Peuple",
+      "nom": "Enchevêtrement",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage"
+      ],
+      "photo": "photos/30-5.jpg",
+      "pivot": false
+    },
+    {
+      "id": 35,
+      "combattante": "Le Petit Peuple",
+      "nom": "Invocation · Bonnet-Rouge",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "attaque"
+      ],
+      "photo": "photos/30-7.jpg",
+      "pivot": true
+    },
+    {
+      "id": 36,
+      "combattante": "Le Petit Peuple",
+      "nom": "Invocation · Homme Vert",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soin"
+      ],
+      "photo": "photos/30-8.jpg",
+      "pivot": true
+    },
+    {
+      "id": 37,
+      "combattante": "Le Petit Peuple",
+      "nom": "Invocation · Leshi",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/30-9.jpg",
+      "pivot": true
+    },
+    {
+      "id": 38,
+      "combattante": "Wong Fei-Hung",
+      "nom": "… Plus dure sera la chute",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/31-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 39,
+      "combattante": "Wong Fei-Hung",
+      "nom": "Poing du tigre",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/31-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 40,
+      "combattante": "Wong Fei-Hung",
+      "nom": "Acupuncture",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soin",
+        "soutien"
+      ],
+      "photo": "photos/31-2.jpg",
+      "pivot": false
+    },
+    {
+      "id": 41,
+      "combattante": "Wong Fei-Hung",
+      "nom": "Équilibre spirituel",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/31-3.jpg",
+      "pivot": false
+    },
+    {
+      "id": 42,
+      "combattante": "Wong Fei-Hung",
+      "nom": "Point de pression",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/31-5.jpg",
+      "pivot": false
+    },
+    {
+      "id": 43,
+      "combattante": "Wong Fei-Hung",
+      "nom": "… Plus dure sera la chute",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/31-6.jpg",
+      "pivot": false
+    },
+    {
+      "id": 44,
+      "combattante": "Wong Fei-Hung",
+      "nom": "Transfert de Chi",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/31-8.jpg",
+      "pivot": false
+    },
+    {
+      "id": 45,
+      "combattante": "Méphisto",
+      "nom": "Serpents jumeaux",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/32-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 46,
+      "combattante": "Méphisto",
+      "nom": "Serpent des abîmes",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/32-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 47,
+      "combattante": "Méphisto",
+      "nom": "Serpents jumeaux",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/32-2.jpg",
+      "pivot": false
+    },
+    {
+      "id": 48,
+      "combattante": "Méphisto",
+      "nom": "Serpent du néant",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/32-4.jpg",
+      "pivot": false
+    },
+    {
+      "id": 49,
+      "combattante": "Méphisto",
+      "nom": "Colère des damnés",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/32-5.jpg",
+      "pivot": false
+    },
+    {
+      "id": 50,
+      "combattante": "Méphisto",
+      "nom": "Bienvenue en enfer !",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/32-8.jpg",
+      "pivot": false
+    },
+    {
+      "id": 51,
+      "combattante": "Méphisto",
+      "nom": "Voleur d’âme",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soin"
+      ],
+      "photo": "photos/32-9.jpg",
+      "pivot": false
+    },
+    {
+      "id": 52,
+      "combattante": "Le Wild Bunch",
+      "nom": "Shérif corrompu",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/33-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 53,
+      "combattante": "Le Wild Bunch",
+      "nom": "On n’est pas là pour causer",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/33-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 54,
+      "combattante": "Le Wild Bunch",
+      "nom": "Pot de vin",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/33-3.jpg",
+      "pivot": false
+    },
+    {
+      "id": 55,
+      "combattante": "Le Wild Bunch",
+      "nom": "Gatling du shérif",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/33-5.jpg",
+      "pivot": false
+    },
+    {
+      "id": 56,
+      "combattante": "Le Wild Bunch",
+      "nom": "Planque",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/33-6.jpg",
+      "pivot": false,
+      "annonce": "Le Wild Bunch récupère 1 PV."
+    },
+    {
+      "id": 57,
+      "combattante": "Le Wild Bunch",
+      "nom": "Médecin improvisé",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/33-7.jpg",
+      "pivot": false,
+      "annonce": "Le Wild Bunch récupère 1 PV."
+    },
+    {
+      "id": 58,
+      "combattante": "Le Wild Bunch",
+      "nom": "Clés de l’armurerie",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/33-9.jpg",
+      "pivot": false
+    },
+    {
+      "id": 59,
+      "combattante": "Shango",
+      "nom": "Flamme",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/34-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 60,
+      "combattante": "Shango",
+      "nom": "Souffle de feu",
+      "quantite": 3,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/34-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 61,
+      "combattante": "Shango",
+      "nom": "Foudre",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/34-4.jpg",
+      "pivot": false
+    },
+    {
+      "id": 62,
+      "combattante": "Shango",
+      "nom": "Cautérisation",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/34-6.jpg",
+      "pivot": false
+    },
+    {
+      "id": 63,
+      "combattante": "Shango",
+      "nom": "Mur de feu",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/34-7.jpg",
+      "pivot": false
+    },
+    {
+      "id": 64,
+      "combattante": "Shango",
+      "nom": "Pierre de tonnerre",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/34-9.jpg",
+      "pivot": false
+    },
+    {
+      "id": 65,
+      "combattante": "Bödvar",
+      "nom": "Rage",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/35-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 66,
+      "combattante": "Bödvar",
+      "nom": "Berserk !",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque"
+      ],
+      "photo": "photos/35-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 67,
+      "combattante": "Bödvar",
+      "nom": "Rune de transformation",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/35-3.jpg",
+      "pivot": false
+    },
+    {
+      "id": 68,
+      "combattante": "Bödvar",
+      "nom": "Rune de puissance",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/35-5.jpg",
+      "pivot": false
+    },
+    {
+      "id": 69,
+      "combattante": "Bödvar",
+      "nom": "Liens du sang",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soin"
+      ],
+      "photo": "photos/35-7.jpg",
+      "pivot": false
+    },
+    {
+      "id": 70,
+      "combattante": "Bödvar",
+      "nom": "Transe mystique",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/35-9.jpg",
+      "pivot": false
+    },
+    {
+      "id": 71,
+      "combattante": "Milady",
+      "nom": "Toujours avec style",
+      "quantite": 1,
+      "depart": true,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/36-0.jpg",
+      "pivot": false
+    },
+    {
+      "id": 72,
+      "combattante": "Milady",
+      "nom": "Le regard qui tue",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/36-1.jpg",
+      "pivot": false
+    },
+    {
+      "id": 73,
+      "combattante": "Milady",
+      "nom": "Échec et mat",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soutien"
+      ],
+      "photo": "photos/36-2.jpg",
+      "pivot": false
+    },
+    {
+      "id": 74,
+      "combattante": "Milady",
+      "nom": "Tellement prévisible",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "blocage",
+        "soutien"
+      ],
+      "photo": "photos/36-3.jpg",
+      "pivot": false
+    },
+    {
+      "id": 75,
+      "combattante": "Milady",
+      "nom": "Pour pouvoir se venger, il faut savoir souffrir",
+      "quantite": 2,
+      "depart": false,
+      "priorites": [
+        "soin",
+        "soutien"
+      ],
+      "photo": "photos/36-5.jpg",
+      "pivot": false
+    },
+    {
+      "id": 76,
+      "combattante": "Milady",
+      "nom": "Mieux vaut faire partie de mes amis…",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "soin"
+      ],
+      "photo": "photos/36-7.jpg",
+      "pivot": false
+    },
+    {
+      "id": 77,
+      "combattante": "Milady",
+      "nom": "Ce qui ne vous tue pas me rend plus forte",
+      "quantite": 1,
+      "depart": false,
+      "priorites": [
+        "attaque",
+        "soutien"
+      ],
+      "photo": "photos/36-9.jpg",
+      "pivot": false
+    }
+  ]
+}
