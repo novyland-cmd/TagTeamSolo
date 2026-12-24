@@ -1,94 +1,396 @@
-<!doctype html><html lang=fr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Tag Team Solo • Paquet virtuel</title>
+<!doctype html>
+<html lang=fr>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Tag Team Solo • Paquet virtuel</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#25344e,transparent 65%),#0d1321;color:#f9f5e8;font:16px/1.45 system-ui;min-height:100vh}main{max-width:490px;padding:20px 16px 40px;margin:auto}header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #ffffff29;padding-bottom:14px;margin-bottom:20px}strong,h1,h2{font:italic 1000 25px/1.05 Arial,sans-serif;text-transform:uppercase;letter-spacing:-1px}em{color:#ffd052}small,label{font:bold 12px system-ui;letter-spacing:1.4px;text-transform:uppercase}small,p,details{color:#c2cde0}h1{font-size:36px;margin:18px 0 12px}button,select{font:700 16px system-ui;cursor:pointer;color:inherit;background:#263552;border:1px solid #ffffff25;padding:13px;border-radius:10px;touch-action:manipulation}button:active{transform:translateY(2px)}button:hover{filter:brightness(1.15)}select,.go{width:100%;margin:9px 0}.go{background:#ffd052;color:#161a27;font-size:18px;border:0;padding:16px}nav button{flex:1;font-size:14px}button:disabled{opacity:.4}details{margin:16px 0;font-size:14px}summary{cursor:pointer;padding:8px 0;font-weight:bold}.duo{display:flex;gap:8px;margin:22px 0}.duo div,.face{background:linear-gradient(130deg,#418ef1,#183887);border-radius:15px;text-align:center;padding:18px 4px;flex:1;box-shadow:inset 0 0 0 1px #ffffff33}.duo div+div,.sea{background:linear-gradient(130deg,#008f89,#074446)}svg{width:88px;height:85px;display:block;margin:0 auto 10px;fill:#ffda70;filter:drop-shadow(2px 4px 0 #10192955)}.face{padding:18px 14px 14px;margin:14px 0 6px;border:3px solid #edcd83}.face small,.duo small{color:white}.face h2{margin:9px auto 17px;font-size:27px}.effect{background:#fff6df;color:#202539;text-align:left;border-radius:9px;padding:17px;font-weight:550;font-size:17px}.effect b{color:#952d2b}.back{display:grid;place-content:center;text-align:center;min-height:295px;border-radius:16px;border:3px solid #dfba65;background:repeating-linear-gradient(120deg,#172342 0 12px,#1b2a4c 12px 24px);margin:14px 0 6px}.back strong{font-size:39px;color:#ffd052}.track{display:flex;gap:4px;margin:12px 0}.track i{flex:1;background:#40506c;height:6px;border-radius:4px}.track .on{background:#ffd052}footer{font-size:12px;color:#a9b8cf;text-align:center;margin-top:20px}li{margin-bottom:6px}.bar b{font-size:19px}hr{border:0;border-top:1px solid #ffffff26}
+    * {
+        box-sizing: border-box
+    }
 
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:15px 0}.grid button{position:relative;padding:6px 1px;font-size:13px;border:2px solid transparent}.grid img{display:block;margin:0 auto 4px;width:clamp(44px,8vh,76px);aspect-ratio:1;object-fit:cover;border-radius:50%}.grid [aria-pressed=true]{border-color:#ffd052;background:#42392c;color:#ffdc74}.card{max-width:100%;max-height:50svh;border-radius:12px}h2{font-size:20px;margin:6px 0 10px}.actions{text-align:center}.actions button{padding:7px;font-size:13px}h1{font-size:28px}.back strong{font-size:28px}p b{color:#ffd052}
+    body {
+        margin: 0;
+        background: radial-gradient(ellipse at top, #25344e, transparent 65%), #0d1321;
+        color: #f9f5e8;
+        font: 16px/1.45 system-ui;
+        min-height: 100vh
+    }
+
+    main {
+        max-width: 490px;
+        padding: 20px 16px 40px;
+        margin: auto
+    }
+
+    header,
+    nav,
+    .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px
+    }
+
+    header {
+        border-bottom: 1px solid #ffffff29;
+        padding-bottom: 14px;
+        margin-bottom: 20px
+    }
+
+    strong,
+    h1,
+    h2 {
+        font: italic 1000 25px/1.05 Arial, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: -1px
+    }
+
+    em {
+        color: #ffd052
+    }
+
+    small,
+    label {
+        font: bold 12px system-ui;
+        letter-spacing: 1.4px;
+        text-transform: uppercase
+    }
+
+    small,
+    p,
+    details {
+        color: #c2cde0
+    }
+
+    h1 {
+        font-size: 36px;
+        margin: 18px 0 12px
+    }
+
+    button,
+    select {
+        font: 700 16px system-ui;
+        cursor: pointer;
+        color: inherit;
+        background: #263552;
+        border: 1px solid #ffffff25;
+        padding: 13px;
+        border-radius: 10px;
+        touch-action: manipulation
+    }
+
+    button:active {
+        transform: translateY(2px)
+    }
+
+    button:hover {
+        filter: brightness(1.15)
+    }
+
+    select,
+    .go {
+        width: 100%;
+        margin: 9px 0
+    }
+
+    .go {
+        background: #ffd052;
+        color: #161a27;
+        font-size: 18px;
+        border: 0;
+        padding: 16px
+    }
+
+    nav button {
+        flex: 1;
+        font-size: 14px
+    }
+
+    button:disabled {
+        opacity: .4
+    }
+
+    details {
+        margin: 16px 0;
+        font-size: 14px
+    }
+
+    summary {
+        cursor: pointer;
+        padding: 8px 0;
+        font-weight: bold
+    }
+
+    .duo {
+        display: flex;
+        gap: 8px;
+        margin: 22px 0
+    }
+
+    .duo div,
+    .face {
+        background: linear-gradient(130deg, #418ef1, #183887);
+        border-radius: 15px;
+        text-align: center;
+        padding: 18px 4px;
+        flex: 1;
+        box-shadow: inset 0 0 0 1px #ffffff33
+    }
+
+    .duo div+div,
+    .sea {
+        background: linear-gradient(130deg, #008f89, #074446)
+    }
+
+    svg {
+        width: 88px;
+        height: 85px;
+        display: block;
+        margin: 0 auto 10px;
+        fill: #ffda70;
+        filter: drop-shadow(2px 4px 0 #10192955)
+    }
+
+    .face {
+        padding: 18px 14px 14px;
+        margin: 14px 0 6px;
+        border: 3px solid #edcd83
+    }
+
+    .face small,
+    .duo small {
+        color: white
+    }
+
+    .face h2 {
+        margin: 9px auto 17px;
+        font-size: 27px
+    }
+
+    .effect {
+        background: #fff6df;
+        color: #202539;
+        text-align: left;
+        border-radius: 9px;
+        padding: 17px;
+        font-weight: 550;
+        font-size: 17px
+    }
+
+    .effect b {
+        color: #952d2b
+    }
+
+    .back {
+        display: grid;
+        place-content: center;
+        text-align: center;
+        min-height: 295px;
+        border-radius: 16px;
+        border: 3px solid #dfba65;
+        background: repeating-linear-gradient(120deg, #172342 0 12px, #1b2a4c 12px 24px);
+        margin: 14px 0 6px
+    }
+
+    .back strong {
+        font-size: 39px;
+        color: #ffd052
+    }
+
+    .track {
+        display: flex;
+        gap: 4px;
+        margin: 12px 0
+    }
+
+    .track i {
+        flex: 1;
+        background: #40506c;
+        height: 6px;
+        border-radius: 4px
+    }
+
+    .track .on {
+        background: #ffd052
+    }
+
+    footer {
+        font-size: 12px;
+        color: #a9b8cf;
+        text-align: center;
+        margin-top: 20px
+    }
+
+    li {
+        margin-bottom: 6px
+    }
+
+    .bar b {
+        font-size: 19px
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid #ffffff26
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin: 15px 0
+    }
+
+    .grid button {
+        position: relative;
+        padding: 6px 1px;
+        font-size: 13px;
+        border: 2px solid transparent
+    }
+
+    .grid img {
+        display: block;
+        margin: 0 auto 4px;
+        width: clamp(44px, 8vh, 76px);
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 50%
+    }
+
+    .grid [aria-pressed=true] {
+        border-color: #ffd052;
+        background: #42392c;
+        color: #ffdc74
+    }
+
+    .card {
+        max-width: 100%;
+        max-height: 50svh;
+        border-radius: 12px
+    }
+
+    h2 {
+        font-size: 20px;
+        margin: 6px 0 10px
+    }
+
+    .actions {
+        text-align: center
+    }
+
+    .actions button {
+        padding: 7px;
+        font-size: 13px
+    }
+
+    h1 {
+        font-size: 28px
+    }
+
+    .back strong {
+        font-size: 28px
+    }
+
+    p b {
+        color: #ffd052
+    }
 </style>
-<main><header><strong>Tag Team <em>Solo</em></strong><small>Paquet virtuel</small></header><section id="app"></section><footer id="foot"></footer></main>
+<main>
+    <header><strong>Tag Team <em>Solo</em></strong><small>Paquet virtuel</small></header>
+    <section id="app"></section>
+    <footer id="foot"></footer>
+</main>
 <script>
-const app=document.querySelector('#app'),foot=document.querySelector('#foot'),key='novyland-solo-02'
-let fighters,names,cards,chosen=[],personality=0
-async function charger(){
-app.textContent='Chargement des cartes…'
-try{
- const response=await fetch('./cartes.json',{cache:'no-cache'})
- if(!response.ok) throw Error('HTTP '+response.status)
- const data=await response.json(),liste=data.cartes
- fighters=data.combattants
- names=fighters.map(f=>f.nom)
- const codes={attaque:'A',blocage:'B',soutien:'S',soin:'H'}
+    const app = document.querySelector('#app'), foot = document.querySelector('#foot'), key = 'novyland-solo-02'
+    let fighters, names, cards, chosen = [], personality = 0
+    async function charger() {
+        app.textContent = 'Chargement des cartes…'
+        try {
+            const response = await fetch('./cartes.json', { cache: 'no-cache' })
+            if (!response.ok) throw Error('HTTP ' + response.status)
+            const data = await response.json(), liste = data.cartes
+            fighters = data.combattants
+            names = fighters.map(f => f.nom)
+            const codes = { attaque: 'A', blocage: 'B', soutien: 'S', soin: 'H' }
 
- const format=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/&lt;(b|\/b|br)&gt;/g,'<$1>')
- cards=liste.sort((a,b)=>a.id-b.id).map((c,i)=>{
- const f=names.indexOf(c.combattante)
- if(c.id!==i||f<0||!Number.isInteger(c.quantite)||c.quantite<1||!c.photo||!c.priorites.every(t=>Object.hasOwn(codes,t)))throw Error('Carte invalide')
- return [f,format(c.nom),format(c.effet||''),c.depart?0:c.quantite,c.priorites.map(t=>codes[t]).join(''),c.photo,c.depart,c.pivot,c.annonce]
- })
- for(let i=0;i<names.length;i++){
- let group=cards.filter(c=>c[0]===i)
- if(group.filter(c=>c[6]).length!==1||group.reduce((a,c)=>a+c[3],0)!==9)throw Error(names[i])
- }
-}catch(e){
- console.error(e)
- app.innerHTML='<h1>Cartes indisponibles</h1><p>Ouvre le jeu depuis le site Web et vérifie que cartes.json est valide et placé à côté de index.html.</p><button class="go" onclick="charger()">Réessayer</button>'
- return
-}
-draw()
-}
-const styles=['Fonceur','Défensif','Stratège','Opportuniste']
-const tips=['Privilégie les attaques et les place tôt.','Favorise les blocages au début et les soins en fin de round.','Développe les pistes spéciales avant d’attaquer.','Varie ses choix selon les cartes déjà recrutées et recherche les effets doubles.']
-let s=null,undo=[],saved=true
-try{let data=JSON.parse(localStorage.getItem(key));if(data){s=data.s;undo=data.undo}}catch{saved=false}
-function mix(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function init(p,duo){
-let deck=mix(duo.map(i=>cards.findIndex(c=>c[0]===i&&c[6])))
-if(p<3)deck.sort((a,b)=>Number(cards[b][4].includes('ABS'[p]))-Number(cards[a][4].includes('ABS'[p])))
-return {p,duo,deck,pool:mix(cards.flatMap((c,i)=>duo.includes(c[0])?Array(c[3]).fill(i):[])),n:0,end:'',flips:{},removed:false}
-}
-function recruit(g){
-if(g.pool.length<3){g.end='Match nul · Pioche épuisée';return}
-let pick=g.pool.splice(0,3),types='ABSH',counts=[...types].map(t=>g.deck.filter(k=>!cards[k][6]&&cards[k][4].includes(t)).length)
-let weights=[[8,2,3,1],[2,8,1,5],[4,2,7,1],counts.map(v=>6/(1+v))][g.p]
-let ranked=pick.map(k=>({k,score:[...cards[k][4]].reduce((v,t)=>v+weights[types.indexOf(t)],Math.random()*3)})).sort((a,b)=>b.score-a.score)
-let k=ranked.shift().k;g.pool.push(...ranked.map(a=>a.k))
-let tag=cards[k][4],r=Math.random()
-if(g.p===0&&tag.includes('A')||g.p===1&&tag.includes('B')||g.p===2&&tag.includes('S'))r=r*r
-else if(tag==='H')r=Math.sqrt(r)
-g.notice=cards[k][8]?cards[k][1]+" · "+cards[k][8]:"";g.deck.splice(Math.floor(r*(g.deck.length+1)),0,k);g.n=0
-}
-function advance(g){g.removed=false;if(g.n<g.deck.length)g.n++;else recruit(g)}
-function start(){if(chosen.length!==2)return
-s=init(personality===4?Math.floor(Math.random()*4):personality,chosen.slice());undo=[];draw()}
-function choose(i){
-if(i===undefined)chosen=mix(names.map((_,i)=>i)).slice(0,2)
-else if(chosen.includes(i))chosen=chosen.filter(x=>x!==i)
-else if(chosen.length<2)chosen.push(i)
-draw()}
-function help(ids){return ids.map(i=>'<p><b>'+names[i]+'</b> · '+fighters[i].aide+'</p>').join('')}
-function special(remove){
-undo.push(JSON.stringify(s))
-if(remove){s.deck.splice(--s.n,1);s.removed=true}
-else s.flips[s.deck[s.n-1]]=true
-draw()}
-function act(result){undo.push(JSON.stringify(s));if(undo.length>35)undo.shift();if(result)s.end=result;else advance(s);draw()}
-function reset(){if(confirm('Effacer cette partie et revenir au choix du duo ?')){s=null;undo=[];draw()}}
-function draw(){
-try{localStorage.setItem(key,JSON.stringify({s,undo}));saved=true}catch{saved=false}
-foot.textContent='NovyLand · Prototype personnel 0.2.0 · '+(saved?'Sauvegarde locale':'Sauvegarde indisponible')
-if(!s){
-app.innerHTML='<div class="bar"><small>Équipe adverse · '+chosen.length+' / 2</small><button onclick="choose()">Duo au hasard</button></div><h1>Choisis deux combattants</h1><div class="grid">'+fighters.map((f,i)=>{
-let on=chosen.includes(i)
-return '<button aria-pressed="'+on+'" '+(!on&&chosen.length===2?'disabled':'')+' onclick="choose('+i+')"><img alt="" src="'+f.portrait+'">'+(on?'✓ ':'')+f.nom+'</button>'
-}).join('')+'</div><label for="style">Personnalité</label><select id="style" onchange="personality=+this.value;draw()">'+styles.concat('Au hasard').map((v,i)=>'<option '+(personality===i?'selected':'')+' value="'+i+'">'+v+'</option>').join('')+'</select><small style="letter-spacing:0;text-transform:none">'+(tips[personality]||'Tirage au début du combat.')+'</small><button class="go" '+(chosen.length===2?'':'disabled')+' onclick="start()">Commencer le combat →</button>'+help(chosen)
-return}
-let {n,deck,p,end}=s,L=deck.length,k=deck[n-1],c=cards[k]
-let round=19-s.pool.length
-let face=n&&!s.removed?'<center><small>'+names[c[0]]+(c[6]?' ★':'')+'</small><h2>'+c[1]+'</h2><a href="'+c[5]+'" target="_blank"><img class="card" style="transform:rotate('+(s.flips[k]?180:0)+'deg)" src="'+c[5]+'" alt="'+c[1]+'"></a></center>'+(end?'':'<div class="actions">'+(c[7]&&!s.flips[k]?'<button onclick="special(false)">Pivoter après blocage</button>':'')+'<button onclick="if(confirm(&quot;Retirer cette carte du paquet pour le reste de la partie ?&quot;))special(true)">Retirer du jeu</button></div>'):'<div class="back"><strong>✦<br>'+s.duo.map(i=>names[i]).join('<br> + ')+'</strong><p>'+(s.removed?'Carte retirée':round===1?'Duo prêt':(s.notice||'Carte ajoutée en secret'))+'</p></div>'
-app.innerHTML='<div class="bar"><b>Round '+round+'</b><small>'+styles[p]+' · '+n+' / '+L+'</small></div><div class="track">'+deck.map((_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'+(end?'<h1>'+end+'</h1>':'')+face+
-(end?'<button class="go" onclick="reset()">Nouvelle partie</button>':'<button class="go" onclick="act()">'+(n<L?'Révéler la carte '+(n+1):s.pool.length<3?'Terminer sur un match nul':'Construire le round '+(round+1))+' →</button>')+
-'<nav><button '+(undo.length?'':'disabled')+' onclick="s=JSON.parse(undo.pop());draw()">↶ Annuler</button>'+(end?'':'<button onclick="document.querySelector(&quot;#ko&quot;).open=true;document.querySelector(&quot;#ko&quot;).scrollIntoView()">KO / Fin</button>')+'</nav>'+
-(!end?'<details id="ko"><summary>Résultat après résolution du tour</summary><nav><button onclick="act(this.textContent)">Victoire</button><button onclick="act(this.textContent)">Défaite</button><button onclick="act(this.textContent)">Nul · Double KO</button></nav></details>':'')+
-'<details><summary>Cartes révélées ce round · '+n+'</summary><ol>'+deck.slice(0,n).map(i=>'<li>'+names[cards[i][0]]+' — '+cards[i][1]+'</li>').join('')+'</ol></details><details><summary>Aide de jeu · '+s.pool.length+' cartes en construction</summary>Retourne ta carte en même temps que celle du duo. Résous les effets sur les plateaux avant de continuer. Applique manuellement les effets doubles. Utilise Retirer du jeu uniquement si un effet le demande. En fin de round, ajoute ta carte et lance la construction adverse.' +help(s.duo)+'La personnalité choisit selon les effets imprimés. Elle ne connaît ni tes cartes ni les marqueurs physiques.</details><button onclick="reset()">Recommencer</button>'
-}
-charger()
-</script></html>
+            const format = t => t.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replace(/&lt;(b|\/b|br)&gt;/g, '<$1>')
+            cards = liste.sort((a, b) => a.id - b.id).map((c, i) => {
+                const f = names.indexOf(c.combattante)
+                if (c.id !== i || f < 0 || !Number.isInteger(c.quantite) || c.quantite < 1 || !c.photo || !c.priorites.every(t => Object.hasOwn(codes, t))) throw Error('Carte invalide')
+                return [f, format(c.nom), format(c.effet || ''), c.depart ? 0 : c.quantite, c.priorites.map(t => codes[t]).join(''), c.photo, c.depart, c.pivot, c.annonce]
+            })
+            for (let i = 0; i < names.length; i++) {
+                let group = cards.filter(c => c[0] === i)
+                if (group.filter(c => c[6]).length !== 1 || group.reduce((a, c) => a + c[3], 0) !== 9) throw Error(names[i])
+            }
+        } catch (e) {
+            console.error(e)
+            app.innerHTML = '<h1>Cartes indisponibles</h1><p>Ouvre le jeu depuis le site Web et vérifie que cartes.json est valide et placé à côté de index.html.</p><button class="go" onclick="charger()">Réessayer</button>'
+            return
+        }
+        draw()
+    }
+    const styles = ['Fonceur', 'Défensif', 'Stratège', 'Opportuniste']
+    const tips = ['Privilégie les attaques et les place tôt.', 'Favorise les blocages au début et les soins en fin de round.', 'Développe les pistes spéciales avant d’attaquer.', 'Varie ses choix selon les cartes déjà recrutées et recherche les effets doubles.']
+    let s = null, undo = [], saved = true
+    try { let data = JSON.parse(localStorage.getItem(key)); if (data) { s = data.s; undo = data.undo } } catch { saved = false }
+    function mix(a) { for (let i = a.length - 1; i > 0; i--) { let j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a }
+    function init(p, duo) {
+        let deck = mix(duo.map(i => cards.findIndex(c => c[0] === i && c[6])))
+        if (p < 3) deck.sort((a, b) => Number(cards[b][4].includes('ABS'[p])) - Number(cards[a][4].includes('ABS'[p])))
+        return { p, duo, deck, pool: mix(cards.flatMap((c, i) => duo.includes(c[0]) ? Array(c[3]).fill(i) : [])), n: 0, end: '', flips: {}, removed: false }
+    }
+    function recruit(g) {
+        if (g.pool.length < 3) { g.end = 'Match nul · Pioche épuisée'; return }
+        let pick = g.pool.splice(0, 3), types = 'ABSH', counts = [...types].map(t => g.deck.filter(k => !cards[k][6] && cards[k][4].includes(t)).length)
+        let weights = [[8, 2, 3, 1], [2, 8, 1, 5], [4, 2, 7, 1], counts.map(v => 6 / (1 + v))][g.p]
+        let ranked = pick.map(k => ({ k, score: [...cards[k][4]].reduce((v, t) => v + weights[types.indexOf(t)], Math.random() * 3) })).sort((a, b) => b.score - a.score)
+        let k = ranked.shift().k; g.pool.push(...ranked.map(a => a.k))
+        let tag = cards[k][4], r = Math.random()
+        if (g.p === 0 && tag.includes('A') || g.p === 1 && tag.includes('B') || g.p === 2 && tag.includes('S')) r = r * r
+        else if (tag === 'H') r = Math.sqrt(r)
+        g.notice = cards[k][8] ? cards[k][1] + " · " + cards[k][8] : ""; g.deck.splice(Math.floor(r * (g.deck.length + 1)), 0, k); g.n = 0
+    }
+    function advance(g) { g.removed = false; if (g.n < g.deck.length) g.n++; else recruit(g) }
+    function start() {
+        if (chosen.length !== 2) return
+        s = init(personality === 4 ? Math.floor(Math.random() * 4) : personality, chosen.slice()); undo = []; draw()
+    }
+    function choose(i) {
+        if (i === undefined) chosen = mix(names.map((_, i) => i)).slice(0, 2)
+        else if (chosen.includes(i)) chosen = chosen.filter(x => x !== i)
+        else if (chosen.length < 2) chosen.push(i)
+        draw()
+    }
+    function help(ids) { return ids.map(i => '<p><b>' + names[i] + '</b> · ' + fighters[i].aide + '</p>').join('') }
+    function special(remove) {
+        undo.push(JSON.stringify(s))
+        if (remove) { s.deck.splice(--s.n, 1); s.removed = true }
+        else s.flips[s.deck[s.n - 1]] = true
+        draw()
+    }
+    function act(result) { undo.push(JSON.stringify(s)); if (undo.length > 35) undo.shift(); if (result) s.end = result; else advance(s); draw() }
+    function reset() { if (confirm('Effacer cette partie et revenir au choix du duo ?')) { s = null; undo = []; draw() } }
+    function draw() {
+        try { localStorage.setItem(key, JSON.stringify({ s, undo })); saved = true } catch { saved = false }
+        foot.textContent = 'NovyLand · Prototype personnel 0.2.0 · ' + (saved ? 'Sauvegarde locale' : 'Sauvegarde indisponible')
+        if (!s) {
+            app.innerHTML = '<div class="bar"><small>Équipe adverse · ' + chosen.length + ' / 2</small><button onclick="choose()">Duo au hasard</button></div><h1>Choisis deux combattants</h1><div class="grid">' + fighters.map((f, i) => {
+                let on = chosen.includes(i)
+                return '<button aria-pressed="' + on + '" ' + (!on && chosen.length === 2 ? 'disabled' : '') + ' onclick="choose(' + i + ')"><img alt="" src="' + f.portrait + '">' + (on ? '✓ ' : '') + f.nom + '</button>'
+            }).join('') + '</div><label for="style">Personnalité</label><select id="style" onchange="personality=+this.value;draw()">' + styles.concat('Au hasard').map((v, i) => '<option ' + (personality === i ? 'selected' : '') + ' value="' + i + '">' + v + '</option>').join('') + '</select><small style="letter-spacing:0;text-transform:none">' + (tips[personality] || 'Tirage au début du combat.') + '</small><button class="go" ' + (chosen.length === 2 ? '' : 'disabled') + ' onclick="start()">Commencer le combat →</button>' + help(chosen)
+            return
+        }
+        let { n, deck, p, end } = s, L = deck.length, k = deck[n - 1], c = cards[k]
+        let round = 19 - s.pool.length
+        let face = n && !s.removed ? '<center><small>' + names[c[0]] + (c[6] ? ' ★' : '') + '</small><h2>' + c[1] + '</h2><a href="' + c[5] + '" target="_blank"><img class="card" style="transform:rotate(' + (s.flips[k] ? 180 : 0) + 'deg)" src="' + c[5] + '" alt="' + c[1] + '"></a></center>' + (end ? '' : '<div class="actions">' + (c[7] && !s.flips[k] ? '<button onclick="special(false)">Pivoter après blocage</button>' : '') + '<button onclick="if(confirm(&quot;Retirer cette carte du paquet pour le reste de la partie ?&quot;))special(true)">Retirer du jeu</button></div>') : '<div class="back"><strong>✦<br>' + s.duo.map(i => names[i]).join('<br> + ') + '</strong><p>' + (s.removed ? 'Carte retirée' : round === 1 ? 'Duo prêt' : (s.notice || 'Carte ajoutée en secret')) + '</p></div>'
+        app.innerHTML = '<div class="bar"><b>Round ' + round + '</b><small>' + styles[p] + ' · ' + n + ' / ' + L + '</small></div><div class="track">' + deck.map((_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</div>' + (end ? '<h1>' + end + '</h1>' : '') + face +
+            (end ? '<button class="go" onclick="reset()">Nouvelle partie</button>' : '<button class="go" onclick="act()">' + (n < L ? 'Révéler la carte ' + (n + 1) : s.pool.length < 3 ? 'Terminer sur un match nul' : 'Construire le round ' + (round + 1)) + ' →</button>') +
+            '<nav><button ' + (undo.length ? '' : 'disabled') + ' onclick="s=JSON.parse(undo.pop());draw()">↶ Annuler</button>' + (end ? '' : '<button onclick="document.querySelector(&quot;#ko&quot;).open=true;document.querySelector(&quot;#ko&quot;).scrollIntoView()">KO / Fin</button>') + '</nav>' +
+            (!end ? '<details id="ko"><summary>Résultat après résolution du tour</summary><nav><button onclick="act(this.textContent)">Victoire</button><button onclick="act(this.textContent)">Défaite</button><button onclick="act(this.textContent)">Nul · Double KO</button></nav></details>' : '') +
+            '<details><summary>Cartes révélées ce round · ' + n + '</summary><ol>' + deck.slice(0, n).map(i => '<li>' + names[cards[i][0]] + ' — ' + cards[i][1] + '</li>').join('') + '</ol></details><details><summary>Aide de jeu · ' + s.pool.length + ' cartes en construction</summary>Retourne ta carte en même temps que celle du duo. Résous les effets sur les plateaux avant de continuer. Applique manuellement les effets doubles. Utilise Retirer du jeu uniquement si un effet le demande. En fin de round, ajoute ta carte et lance la construction adverse.' + help(s.duo) + 'La personnalité choisit selon les effets imprimés. Elle ne connaît ni tes cartes ni les marqueurs physiques.</details><button onclick="reset()">Recommencer</button>'
+    }
+    charger()
+</script>
+
+</html>
